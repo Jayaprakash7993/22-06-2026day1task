@@ -1,0 +1,133 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+  <div id="parent">
+    Parent Div
+    <button id="child">Click Me</button>
+  </div>
+
+  <script>
+    
+    document.getElementById("parent").addEventListener("click", () => {
+      console.log("Parent DIV clicked (bubbling)");
+    });
+
+   
+    document.getElementById("child").addEventListener("click", () => {
+      console.log("Child BUTTON clicked");
+    });
+    </script>
+    
+  <div id="parent">
+    Parent Div
+    <button id="child">Click Me</button>
+  </div>
+<script>
+  
+    
+    document.getElementById("parent").addEventListener("click", () => {
+      console.log("Parent DIV clicked (capturing)");
+    }, true)
+
+   
+    document.getElementById("child").addEventListener("click", () => {
+      console.log("Child BUTTON clicked");
+    });
+  
+
+  </script>
+
+
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bubbling vs Capturing</title>
+</head>
+<body>
+  <div id="parent">
+    
+    <button id="child">Click Me</button>
+  </div>
+  <div id="parent1">
+    <button id="child1">click me</button>
+  </div>
+
+  <script>
+    
+    document.getElementById("parent").addEventListener("click", () => {
+      console.log("Parent DIV clicked (bubbling)");
+    });
+
+    document.getElementById("child").addEventListener("click", () => {
+      console.log("Child BUTTON clicked");
+    });
+
+    
+    document.getElementById("parent1").addEventListener("click", () => {
+      console.log("Parent DIV clicked (capturing)");
+    },true)
+    document.getElementById("child1").addEventListener("click",()=>{
+        console.log("Button clicked")
+    },true)
+  </script>
+
+  
+    <ul id="list"></ul>
+<button id="add">Add Item</button>
+
+<script>
+  const list = document.getElementById("list");
+  document.getElementById("add").addEventListener("click", () => {
+    const li = document.createElement("li");
+    li.textContent = "Item " + (list.children.length + 1);
+    list.appendChild(li);
+  });
+
+  list.addEventListener("click", (e) => {
+    if (e.target.tagName === "LI") {
+      console.log("Clicked:", e.target.textContent);
+    }
+  });
+</script>
+  <form id="myForm">
+  <input type="text" id="myInput" placeholder="Type something">
+  <select id="mySelect">
+    <option>Option 1</option>
+    <option>Option 2</option>
+  </select>
+  <button type="submit">Submit</button>
+</form>
+
+<script>
+  
+  document.getElementById("myInput").addEventListener("click", () => console.log("Input clicked"));
+
+
+  document.getElementById("myInput").addEventListener("input", (e) => console.log("Typed:", e.target.value));
+
+  
+  document.getElementById("mySelect").addEventListener("change", (e) => console.log("Selected:", e.target.value));
+
+  
+  document.getElementById("myForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    console.log("Form submitted!");
+  });
+
+
+</script>
+
+
+</body>
+</html>
